@@ -121,7 +121,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* TYPING */
     const typed = document.getElementById('typed');
     const phrases = [
-        'Decision Science Undergraduate',
+        'Decision Science Graduate',
         'Data Analytics Focus',
         'Business Intelligence Enthusiast',
         'Aspiring Data Analyst'

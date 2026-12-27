@@ -89,7 +89,7 @@
                 <a class="chip-tag" href="#declaration"><i class="fas fa-file-signature"></i> Declaration &amp; references</a>
             </nav>
             <div class="i-stats glass-card">
-                <div class="stat"><span class="i-num" data-count="13">13</span><span class="stat-lbl">Weeks on site</span></div>
+                <div class="stat"><span class="i-num" data-count="13">13</span><span class="stat-lbl">Training weeks</span></div>
                 <div class="stat-sep"></div>
                 <div class="stat"><span class="i-num" data-count="49632">49,632</span><span class="stat-lbl">PDF filings audited</span></div>
                 <div class="stat-sep"></div>
@@ -352,7 +352,7 @@
                     </header>
                     <div class="wk-block">
                         <h4 class="wk-label"><i class="fas fa-list-check" aria-hidden="true"></i> Tasks Completed</h4>
-<p>I reported for duty at Rhee Analytics on Monday, 3 August, and was introduced to the main project I would be working on: a data pipeline for SGX insider filings. These are the forms that directors, CEOs and major shareholders of Singapore-listed companies must submit whenever their shareholdings change (Forms 1, 3, 5 and 6), which are published on the SGX company announcements page (Singapore Exchange, n.d.-a). The company already had a script that downloads these filings as PDFs, but everything after that, from reading the forms to producing clean tables, had to be built from scratch.</p>
+<p>My university training period at Rhee Analytics began on Monday, 3 August, and the main project I would be working on was a data pipeline for SGX insider filings. These are the forms that directors, CEOs and major shareholders of Singapore-listed companies must submit whenever their shareholdings change (Forms 1, 3, 5 and 6), which are published on the SGX company announcements page (Singapore Exchange, n.d.-a). The company already had a script that downloads these filings as PDFs, but everything after that, from reading the forms to producing clean tables, had to be built from scratch.</p>
 <p>I started with the download script because nothing else would work without reliable raw files. I tidied it into proper folders, put all the folder paths into one settings file so the project can be moved to another PC easily, and set it to run by itself every weeknight using Windows Task Scheduler. Next, I checked the PDF archive. Each filing can come in two versions, an interactive XFA form (DI) and a normal PDF (DIb), and I wanted to know how complete our archive really was. The 49,632 PDFs turned out to be 39,516 unique filings. Only about a quarter of them had both versions, most had only the normal PDF, a small number had only the XFA version, and a few hundred were exact duplicates. I put the results into an Excel report so the team could see the gaps clearly.</p>
 <p>With the raw files sorted out, I worked on turning the PDFs into text and then into tables. I changed the text conversion so it keeps the original page layout, and I designed one common 46-column table format for all four forms so that current and historical data look the same. After each change, I opened the original PDF filings and compared them field by field with the extracted tables, using real examples of every form type, to make sure each value matched. Towards the end of the week I also started on a smaller side task, extracting key accounting figures such as revenue and profit from Hong Kong results announcements.</p>
                     </div>

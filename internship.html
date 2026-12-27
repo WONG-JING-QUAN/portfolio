@@ -387,7 +387,7 @@
                         <h4 class="wk-label"><i class="fas fa-list-check" aria-hidden="true"></i> Tasks Completed</h4>
 <p>This week I added a second SGX data source: share buy-back announcements, where companies report buying back their own shares (Singapore Exchange, n.d.-a). A scraper for this already existed from the previous developer, so I improved it rather than starting again. I added clear column names, split the security description into name, ISIN and ticker code, made the dates consistent and set it to run every weeknight with a log file.</p>
 <p>I then built the processing step for the insider data, again from scratch in Python and DuckDB. It cleans each transaction, separates trades made on and off the market, and adds up the shares and amounts for the full history, the last 30 days and the last 365 days. I also reorganised the project folders so that scripts, outputs, history and logs are kept apart, and used Power Query to make sure dates and numbers load correctly into Excel.</p>
-<p>Separately, my supervisor gave me a Hong Kong task. The company used to produce its HKEX insider reports with SAS, but the SAS licence has expired and the old tables can no longer be opened. I spent a good part of the week reading and documenting the SAS programs, and then started rebuilding the same logic in Python and DuckDB.</p>
+<p>Separately, my supervisor gave me a Hong Kong task. The company used to produce its HKEX insider reports with SAS, which is no longer available to the team, so the old tables cannot be opened. I spent a good part of the week reading and documenting the SAS programs, and then started rebuilding the same logic in Python and DuckDB.</p>
                     </div>
                     <div class="wk-gallery" data-slot="week-02"><figure class="i-figure glass-card shot"><a class="zoom" href="assets/internship/week-02-buyback-scraper-code.webp" aria-label="Enlarge image"><img src="assets/internship/week-02-buyback-scraper-code.webp" alt="VS Code showing the SGX buy-back scraper with the field patterns for each announcement and the core scraping function" width="1457" height="1800" style="aspect-ratio: 1457 / 1800" loading="lazy" decoding="async" /></a><figcaption><b>The improved buy-back scraper:</b> one pattern for each field of an SGX share buy-back announcement, and the function that opens each announcement and collects its fields.</figcaption></figure><figure class="i-figure glass-card"><a class="zoom" href="assets/internship/week-02-notes-insider-processing.webp" aria-label="Enlarge image"><img src="assets/internship/week-02-notes-insider-processing.webp" alt="Handwritten notes on the insider processing step: routing Form 1 tables, separating the datasets for Forms 1, 3, 5 and 6, splitting buys and sells, and the buy-back scrape" width="1282" height="1800" loading="lazy" decoding="async" /></a><figcaption><b>Processing notes:</b> routing each form&rsquo;s tables, separating the Form 1, 3, 5 and 6 datasets, splitting buys and sells, and scheduling the buy-back scrape.</figcaption></figure></div>
                     <div class="wk-block">
@@ -527,7 +527,7 @@
                     </div>
                     <div class="wk-block">
                         <h4 class="wk-label"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Challenges and How I Addressed Them</h4>
-<p>The SGX Stock Screener website is built in a way that hides its buttons from normal automation tools, so my script could not find the download button. After some research, I found a way to turn on the site’s accessibility features, which made the button visible to the script.</p>
+<p>The SGX Stock Screener website draws its buttons in a way that standard automation tools cannot detect, so my script could not find the download button. After some research, I found that switching on the site’s accessibility mode makes the button visible to the script.</p>
 <p>Filling in older price data was slow because the script checked the files one by one. I changed it to estimate where the right file should be and then search from there, which made the process much faster.</p>
 <p>For the price returns, one missing data file from a single day caused hundreds of small-cap stocks to lose their one-week return, even though every check said the day was complete. I changed the checks so they count coverage for each data source separately.</p>
                     </div>
@@ -614,9 +614,9 @@
                     </header>
                     <div class="wk-block">
                         <h4 class="wk-label"><i class="fas fa-list-check" aria-hidden="true"></i> Tasks Completed</h4>
-<p>My new task this week was to collect the next earnings date for about 4,500 US stocks that have options, so the team knows when each company will announce its results. I started with Nasdaq (Nasdaq, n.d.). By watching the website’s network traffic in the browser, I found that the page loads its data from a hidden data feed, so my script reads that directly instead of the web page. Each date is labelled as confirmed by the company, estimated, or not available.</p>
+<p>My new task this week was to collect the next earnings date for about 4,500 US stocks that have options, so the team knows when each company will announce its results. I started with Nasdaq (Nasdaq, n.d.). By watching the website’s network traffic in the browser, I found that the page loads its data from a JSON data feed, so my script reads that directly instead of the web page. Each date is labelled as confirmed by the company, estimated, or not available.</p>
 <p>I followed the required rate limits so the script does not overload the website, with random pauses between requests, a wait before retrying and a rule to skip a ticker after repeated failures. I also added a log file, a resume point and a one-click run file.</p>
-<p>Because one source was not enough, I added Zacks (Zacks Investment Research, n.d.), Market Chameleon (Market Chameleon, n.d.), Yahoo Finance through the yfinance library (Yahoo Finance, n.d.) and Earnings Whispers (Earnings Whispers, n.d.), and wrote a summary script that combines them into one file. For Earnings Whispers, whose watchlist only holds 10 tickers at a time, I built a script that rotates the tickers through the watchlist in batches and downloads each batch through the site’s data API.</p>
+<p>Because one source was not enough, I added Zacks (Zacks Investment Research, n.d.), Market Chameleon (Market Chameleon, n.d.), Yahoo Finance through the yfinance library (Yahoo Finance, n.d.) and Earnings Whispers (Earnings Whispers, n.d.), and wrote a summary script that combines them into one file.</p>
                     </div>
                     <div class="wk-gallery" data-slot="week-09"><figure class="i-figure glass-card shot"><a class="zoom" href="assets/internship/week-09-nasdaq-earnings.webp" aria-label="Enlarge image"><img src="assets/internship/week-09-nasdaq-earnings.webp" alt="Nasdaq earnings page for a US stock next to the earnings-date script log" width="1280" height="698" style="aspect-ratio: 1280 / 698" loading="lazy" decoding="async" /></a><figcaption><b>Collecting US earnings dates:</b> the Nasdaq earnings page beside the script log, which records each ticker&rsquo;s date and whether it is confirmed.</figcaption></figure></div>
                     <div class="wk-block">
@@ -634,7 +634,7 @@
                     </div>
                     <div class="wk-block wk-next">
                         <h4 class="wk-label"><i class="fas fa-forward" aria-hidden="true"></i> Next Week&rsquo;s Focus</h4>
-<p>Next week I need to decide how to pick one final date when the sources disagree, and to extend the watchlist rotation to cover the full lists.</p>
+<p>Next week I need to decide how to pick one final date when the sources disagree, and to extend coverage to the full ticker lists.</p>
                     </div>
                     <footer class="wk-foot"><a class="wk-step prev" href="#week-08"><i class="fas fa-arrow-left"></i> Week 8</a><a class="wk-step next" href="#week-10">Week 10 <i class="fas fa-arrow-right"></i></a></footer>
                 </article>
@@ -642,24 +642,21 @@
                     <span class="wk-bignum" aria-hidden="true">10</span>
                     <header class="wk-head">
                         <div class="wk-meta"><span class="wk-tag">Week 10</span><span class="wk-dates"><i class="far fa-calendar"></i> 5 – 11 October 2026</span></div>
-                        <h3 class="wk-focus" id="week-10-title">Choosing the final earnings date, data access problems and the practicum proposal</h3>
+                        <h3 class="wk-focus" id="week-10-title">Choosing the final earnings date and the practicum proposal</h3>
                     </header>
                     <div class="wk-block">
                         <h4 class="wk-label"><i class="fas fa-list-check" aria-hidden="true"></i> Tasks Completed</h4>
 <p>This was a busy week with several fixes. It started with the HKEX screener, where two of the data queries suddenly stopped loading because the data provider had changed the columns in two files. I made the queries adapt to whatever columns are present and show a clear message if anything still fails.</p>
 <p>For the earnings dates, I prepared a reference sheet of the possible cases and turned it into rules that choose one final date. A confirmed date is used first, following a set order of sources. If no source has a confirmed date, the result is a date range from the earliest to the latest estimate, and the ticker is flagged to be checked again. Each source can also be switched on or off in the settings file.</p>
-<p>To cover the full ticker lists within Earnings Whispers’ daily limits, I extended the rotation script so it tracks API usage and moves on to the next account and API key when one reaches its limit. I also found out why Market Chameleon was showing “Access Denied” on the office network, and added a free VPN step to the scheduled run so the script could reach the site.</p>
 <p>At the same time, I prepared my practicum proposal, covering the project title, problem statement, objectives, scope and methodology, and sent it to my academic supervisor.</p>
                     </div>
-                    <div class="wk-gallery" data-slot="week-10"><figure class="i-figure glass-card shot"><a class="zoom" href="assets/internship/week-10-access-denied.webp" aria-label="Enlarge image"><img src="assets/internship/week-10-access-denied.webp" alt="Scraper script in VS Code next to a Market Chameleon Access Denied page" width="1280" height="946" style="aspect-ratio: 1280 / 946" loading="lazy" decoding="async" /></a><figcaption><b>A data access problem:</b> Market Chameleon returned &ldquo;Access Denied&rdquo; on the office network.</figcaption></figure></div>
                     <div class="wk-block">
                         <h4 class="wk-label"><i class="fas fa-screwdriver-wrench" aria-hidden="true"></i> Skills Applied or Developed</h4>
-<p>I practised writing decision rules, tracking API usage, and basic network troubleshooting. Writing the proposal also helped me explain my technical work in a clearer, more academic way.</p>
+<p>I practised writing decision rules and troubleshooting scheduled runs. Writing the proposal also helped me explain my technical work in a clearer, more academic way.</p>
                     </div>
                     <div class="wk-block">
                         <h4 class="wk-label"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Challenges and How I Addressed Them</h4>
-<p>My first guess about the website block was that our IP address had been banned, but restarting the router did not help. By changing one thing at a time, I found that the block applied to the office’s whole IPv6 network range. A VPN that can be controlled by a script was the practical solution.</p>
-<p>After adding the VPN, Chrome kept closing itself during the scheduled runs. The cause was a Windows permission setting, and once I adjusted how the task and the browser were started, the runs completed normally.</p>
+<p>During this work, Chrome kept closing itself during the scheduled runs. The cause was a Windows permission setting, and once I adjusted how the task and the browser were started, the runs completed normally.</p>
                     </div>
                     <div class="wk-block wk-learning">
                         <h4 class="wk-label"><i class="fas fa-lightbulb" aria-hidden="true"></i> Key Learning / Takeaway / New Insights</h4>
@@ -724,7 +721,7 @@
                     <div class="wk-block">
                         <h4 class="wk-label"><i class="fas fa-triangle-exclamation" aria-hidden="true"></i> Challenges and How I Addressed Them</h4>
 <p>Fixing one problem often revealed another. For example, splitting companies into share classes exposed some wrong ratios. I handled this by re-checking all columns after every change so that only the intended rows were affected.</p>
-<p>A bug in the watchlist rotation saved some tickers as blank, which wiped a few hundred earnings dates. At first I thought it was an account setting, but the log showed it was caused by a run I had stopped halfway. I restored the lost dates from earlier files and changed the script so it never overwrites a good date with a blank one.</p>
+<p>A bug in the watchlist step saved some tickers as blank, which wiped a few hundred earnings dates. At first I thought it was an account setting, but the log showed it was caused by a run I had stopped halfway. I restored the lost dates from earlier files and changed the script so it never overwrites a good date with a blank one.</p>
                     </div>
                     <div class="wk-block wk-learning">
                         <h4 class="wk-label"><i class="fas fa-lightbulb" aria-hidden="true"></i> Key Learning / Takeaway / New Insights</h4>
@@ -796,7 +793,7 @@
                 <div class="term glass-panel reveal"><dt>Scraper</dt><dd>A script that collects data from a website automatically.</dd></div>
                 <div class="term glass-panel reveal"><dt>Stock screener</dt><dd>An Excel tool that lets users filter and sort listed companies by conditions such as price, sector or insider activity.</dd></div>
                 <div class="term glass-panel reveal"><dt>CCASS</dt><dd>Hong Kong’s Central Clearing and Settlement System, which records how many shares are held.</dd></div>
-                <div class="term glass-panel reveal"><dt>SAS</dt><dd>A statistical software package the company used before for its HKEX reports; its licence has expired. The SGX pipeline does not use SAS.</dd></div>
+                <div class="term glass-panel reveal"><dt>SAS</dt><dd>A statistical software package the company used before for its HKEX reports. The SGX pipeline does not use SAS.</dd></div>
                 <div class="term glass-panel reveal"><dt>Python / DuckDB</dt><dd>Python is the programming language I used for most scripts; DuckDB is a fast database used to run SQL queries on CSV files.</dd></div>
                 <div class="term glass-panel reveal"><dt>Power Query / LAMBDA / VBA</dt><dd>Excel tools: Power Query loads and cleans data, LAMBDA creates reusable named formulas, and VBA runs macros and buttons.</dd></div>
                 <div class="term glass-panel reveal"><dt>Task Scheduler</dt><dd>The Windows tool that runs scripts automatically at set times, for example every weeknight.</dd></div>
@@ -856,7 +853,7 @@
             </div>
             <div class="footer-meta">
                 <p>&copy; 2026 Wong Jing Quan. All rights reserved.</p>
-                <p class="page-updated">Internship e-portfolio &middot; last updated 9 November 2026</p>
+                <p class="page-updated">Internship e-portfolio &middot; last updated 27 December 2026</p>
             </div>
             <div class="footer-social">
                 <a href="https://www.linkedin.com/in/jingquanwong" target="_blank" rel="noopener" aria-label="LinkedIn" class="magnetic"><i class="fab fa-linkedin"></i></a>

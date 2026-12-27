@@ -10,7 +10,7 @@ including the internship e-portfolio for SQQXK4946 Industrial Training (A253).
 | Page | Contents |
 | --- | --- |
 | [Home](https://wong-jing-quan.github.io/portfolio/) | Profile, about me, skills, certifications, experience, internship summary, signature work, contact |
-| [Internship](https://wong-jing-quan.github.io/portfolio/internship.html) | Data Analyst Intern at Rhee Analytics Sdn. Bhd. (3 August – 2 November 2026): organisation overview, practicum project, 13 weekly reports, supervisor recommendation, key terms, AI usage declaration and references |
+| [Internship](https://wong-jing-quan.github.io/portfolio/internship.html) | Data Analyst Intern at Rhee Analytics Sdn. Bhd. (18 July – 2 November 2026): organisation overview, practicum project, 13 weekly reports, supervisor recommendation, key terms, AI usage declaration and references |
 
 ## Built with
 
